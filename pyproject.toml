@@ -7,7 +7,10 @@ authors = [
     { name = "Gabrielle de Rivoire", email = "gabderivoire@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pandas<3",
+    "seaborn>=0.13.2",
+]
 
 [project.scripts]
 molecule-to-target = "molecule_to_target:main"
@@ -21,4 +24,7 @@ dev = [
     "ipdb>=0.13.13",
     "ipykernel>=7.4.0",
     "ipython>=9.19.1",
+    "numpy>=2.5.5",
+    "pandas>=2.3.3",
+    "seaborn>=0.13.2",
 ]
