@@ -19,8 +19,8 @@ def filter_families(df):
 
 
 #Create a binary binding label based on pChEMBL.
-    pChEMBL < 6: 0
-    pChEMBL >= 6: 1
+    #pChEMBL < 6: 0
+    #pChEMBL >= 6: 1
 
 def create_binding_label(df):
 
@@ -44,7 +44,3 @@ def clean_dataset(df):
     df = create_binding_label(df)
 
     return df
-
-df_clean = clean_dataset(df)
-
-df_clean["target_protein_family"].value_counts()
