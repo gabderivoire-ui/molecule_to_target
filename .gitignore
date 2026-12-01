@@ -104,13 +104,14 @@ venv.bak/
 
 # Project
 notebooks/*
-data/*
-raw_data/*
-processed_data/*
-model/*
-!model/.gitkeep
-!processed_data/.gitkeep
-!raw_data/.gitkeep
+data/clean_data/*.csv
+data/preproc_data/*.csv
+data/raw_data/*.csv
+models/*
+!models/.gitkeep
+!data/preproc_data/.gitkeep
+!data/raw_data/.gitkeep
+!data/clean_data/.gitkeep
 
 # Files extension
 *.ipynb
