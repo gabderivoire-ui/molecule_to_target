@@ -3,14 +3,14 @@
 import os
 import pandas as pd
 
-from src.molecule_to_target.registry import load_csv, write_df_to_csv
+from molecule_to_target.registry import load_csv, write_df_to_csv
 
-from src.molecule_to_target.datacleaning import (
+from molecule_to_target.datacleaning import (
     remove_smiles_na,
     drop_unused_col
 )
 
-from src.molecule_to_target.cleaning import (
+from molecule_to_target.cleaning import (
     filter_families,
     create_binding_label
 )

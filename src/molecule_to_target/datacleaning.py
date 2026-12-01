@@ -1,7 +1,7 @@
 #IMPORT
 import os
 import pandas as pd
-from src.molecule_to_target.registry import load_csv, write_df_to_csv
+from molecule_to_target.registry import load_csv, write_df_to_csv
 
 #DATA CLEANING STEP 1 AND 2 + UTILITIES FUNCTIONS + LOAD AND STEP 1 AND 2
 #INPUT: RAW DATA STORED IN path_raw DEFINED IN loadandclean12()
