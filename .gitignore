@@ -104,7 +104,9 @@ venv.bak/
 
 # Project
 notebooks/*
-data/*
+data/clean_data/*
+data/preproc_data/*
+data/raw_data/*
 raw_data/*
 processed_data/*
 model/*
