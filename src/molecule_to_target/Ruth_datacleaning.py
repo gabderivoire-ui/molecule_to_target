@@ -57,8 +57,8 @@ def load(url):
 
 
 def loadandclean12():
-    path_raw = "/home/rdana/code/gabderivoire-ui/molecule_to_target/data/raw_data/drug_target_binding_affinity_telemetry_enriched.csv"
-    path_cl12 = "/home/rdana/code/gabderivoire-ui/molecule_to_target/data/data_cleaned/df_nonasmiles_unusedcolremoved.csv"
+    path_raw = "/home/rdana/code/gabderivoire-ui/molecule_to_target/data/drug_target_binding_affinity_telemetry_enriched.csv"
+    path_cl12 = "/home/rdana/code/gabderivoire-ui/molecule_to_target/data/df_nonasmiles_unusedcolremoved.csv"
     df = load(path_raw)
     ut_shape(df)
     df1 = remove_smiles_na(df)
@@ -69,8 +69,7 @@ def loadandclean12():
     ut_unique_val_per_col(df2)
     ut_types(df2)
     df2.to_csv(path_cl12, index=False)
+    return
 
 if __name__ == "__main__":
     loadandclean12()
-
-73
