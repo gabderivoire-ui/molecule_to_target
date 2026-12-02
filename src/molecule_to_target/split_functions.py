@@ -23,7 +23,7 @@ def split_cleaned_csv_train_test(data_clean_saved_csv_path, test_size_param=0.2,
         results saved in cvs files if save_csv="YES", default "NO"
         test_size is a parameter - default = 0.2 (20%)
         return -1, error msg, empty train and test datasets if test_size_param not valid
-        return 0, OK, train and test datasets if test_size_param not valid
+        return 0, OK, train and test datasets if test_size_param valid
     """
 
     train = pd.DataFrame()
