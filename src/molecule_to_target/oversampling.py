@@ -17,3 +17,22 @@ def balance_families(df, random_state=42):
     )
 
     return df_balanced
+
+
+def aggregate_measurements(df):
+
+    df = (
+        df.groupby(
+            [
+                "canonical_smiles",
+                "target_chembl_id",
+                "target_protein_family"
+            ],
+            as_index=False
+        )
+        .agg(
+            pchembl_value=("pchembl_value", "median")
+        )
+    )
+
+    return df
