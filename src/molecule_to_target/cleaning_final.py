@@ -1,25 +1,17 @@
 
-
 import os
 import pandas as pd
 
 from molecule_to_target.registry import load_csv, write_df_to_csv
-
-from molecule_to_target.datacleaning import (
-    remove_smiles_na,
-    drop_unused_col
-)
-
-from molecule_to_target.cleaning import (
-    filter_families,
-    create_binding_label
-)
+from molecule_to_target.datacleaning import remove_smiles_na, drop_unused_col
+from molecule_to_target.cleaning import aggregate_measurements
+from molecule_to_target.params import *
 
 
-def run_cleaning(path_raw_data, path_clean):
-
+def run_cleaning(path_input, path_ouput):
+    """Run the complete data-cleaning pipeline."""
     # 1. Load raw dataset
-    df = load_csv(path_raw_data)
+    df = load_csv(path_input)
 
     print("Raw dataset:", df.shape)
 
@@ -29,23 +21,23 @@ def run_cleaning(path_raw_data, path_clean):
     # 3. Drop unused columns
     df = drop_unused_col(df)
 
-    # 4. Keep only GPCR and Protease
-    df = filter_families(df)
+    # 4. Aggregate measurements by molecule-target pair
+    df = aggregate_measurements(df)
 
-    # 5. Create binary binding label
-    df = create_binding_label(df)
-
-    # 6. Display results
+    # Display results
     print("\nCleaned dataset:", df.shape)
 
-    print("\nTarget families:")
-    print(df["target_protein_family"].value_counts())
+    print("\nNumber of unique molecule-target pairs:", len(df))
 
-    print("\nBinding labels:")
-    print(df["binding_label"].value_counts())
+    print("\nRemaining duplicated pairs:")
+    print(
+        df.duplicated(
+            subset=["canonical_smiles", "target_chembl_id"]
+        ).sum()
+    )
 
-    # 7. Save cleaned dataset
-    write_df_to_csv(df, path_clean)
+    # 6. Save cleaned dataset
+    write_df_to_csv(df, path_ouput)
 
     print("\nCleaning completed!")
 
@@ -54,7 +46,4 @@ def run_cleaning(path_raw_data, path_clean):
 
 if __name__ == "__main__":
 
-    path_raw = os.getenv("PATH_ROW_DATA")
-    path_clean = os.getenv("PATH_CLEANED_DATA")
-
-    df_clean = run_cleaning(path_raw, path_clean)
+    df_clean = run_cleaning(PATH_RAW, PATH_CLEAN)
