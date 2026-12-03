@@ -1019,6 +1019,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "seaborn" },
     { name = "tensorflow" },
+    { name = "tensorflow-keras" },
 ]
 
 [package.dev-dependencies]
@@ -1038,6 +1039,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "seaborn", specifier = ">=0.13.2" },
     { name = "tensorflow", specifier = ">=2.22.0" },
+    { name = "tensorflow-keras", specifier = ">=0.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -1845,6 +1847,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/a2/35/17e85fa67843be43d11f73a38f6333834e89469284dc093800b11dc177a8/tensorflow-2.22.0-cp314-cp314-manylinux_2_27_aarch64.whl", hash = "sha256:e0f6d4052a55509cf80485ff3062c2a2234b4927a75bad02944619811f28ca94", size = 304469297, upload-time = "2026-11-30T17:44:27.459Z" },
     { url = "https://files.pythonhosted.org/packages/1d/b6/c24f1b04c60e96ea34238ba708878e52e541f7fe21bcacb19cb7e923b3ef/tensorflow-2.22.0-cp314-cp314-manylinux_2_27_x86_64.whl", hash = "sha256:4ea4bbc504d6c1018b5c39ff9a5ba40c8f308daeec6e0d536abe6ff21b874525", size = 635616777, upload-time = "2026-11-30T17:44:43.933Z" },
     { url = "https://files.pythonhosted.org/packages/ed/dd/f15553f10cdf518bcbbc0c0fb6e4fdd4c7b10a549d3b83c5195984cc5ca2/tensorflow-2.22.0-cp314-cp314-win_amd64.whl", hash = "sha256:adc0b35722225daf0042c1f5f1f06bf21c536acb45aba54bf51229a8cc0cece8", size = 382739771, upload-time = "2026-11-30T17:44:58.473Z" },
+]
+
+[[package]]
+name = "tensorflow-keras"
+version = "0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/e8/0f5b94acf8cb70dfe90efb8fb21026684bcccec9e46d3489f83112784dc0/tensorflow_keras-0.1.tar.gz", hash = "sha256:b385c253f07266a8c6a5027a1e98550ab68fd6d1ccd1a1ff438ae3fa37c110c0", size = 4710, upload-time = "2025-01-19T19:13:18.745Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a8/f2/3390ee50e5bc4a764c51f960d99856e6c795e2945cf611cb1216254ab605/tensorflow_keras-0.1-py3-none-any.whl", hash = "sha256:f3070428c41638aaf5a97b7531908dcc35648d129b7cf9fb5f1cebd6957dd8fb", size = 5156, upload-time = "2025-01-19T19:13:16.889Z" },
 ]
 
 [[package]]
