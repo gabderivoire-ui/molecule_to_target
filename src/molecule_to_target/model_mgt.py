@@ -13,6 +13,7 @@ from sklearn.metrics import (
     f1_score,
     r2_score,
     mean_squared_error,
+    mean_absolute_error
 )
 from molecule_to_target.params import FOLDER_SAVE_TRAINED_MODELS, MODEL_TYPE_CLASSIFIER, MODEL_TYPE_REGRESSION
 
@@ -114,7 +115,8 @@ def evaluate_model(model_path, model_type, X_test, y_test):
     elif model_type == MODEL_TYPE_REGRESSION:
         return {
             "r2": r2_score(y_test, y_pred),
-            "rmse": mean_squared_error(y_test, y_pred) ** 0.5
+            "rmse": mean_squared_error(y_test, y_pred) ** 0.5,
+            "mae": mean_absolute_error(y_test, y_pred)
         }
 
     return {"error": 1}
