@@ -35,6 +35,7 @@ from sklearn.naive_bayes import GaussianNB
 
 from sklearn.neural_network import MLPClassifier, MLPRegressor
 
+from keras.layers import LSTM
 
 MODELS = {
     # Classification
@@ -58,4 +59,9 @@ MODELS = {
     "SVR": SVR,
     "KNeighborsRegressor": KNeighborsRegressor,
     "MLPRegressor": MLPRegressor,
+
+    #
+    "LSTM": LSTM,
+
+    #
 }
