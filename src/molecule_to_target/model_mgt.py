@@ -14,10 +14,8 @@ from sklearn.metrics import (
     r2_score,
     mean_squared_error,
 )
+from molecule_to_target.params import FOLDER_SAVE_TRAINED_MODELS, MODEL_TYPE_CLASSIFIER, MODEL_TYPE_REGRESSION
 
-FOLDER_SAVE_TRAINED_MODELS="../models/"
-MODEL_TYPE_CLASSIFIER="C"
-MODEL_TYPE_REGRESSION="R"
 
 
 def instantiate_model_with_params(model_name, params=None):
@@ -56,10 +54,10 @@ def train_model(instanciated_model, X_train, y_train, save_model=True, model_nam
             X_train: features (after split)
             y_train: target(s) (after split)
         model is the instanciated model
-        trained model is saved if save_model==True (default) and a model_name is given
+        trained model is saved as a joblib if save_model==True (default) and a model_name is given
 
         EXEMPLE OF CALL:
-        res = train_model(model, X, y, save_model=True, model_name="linreg")
+        res = train_model(instanciated_model, X, y, save_model=True, model_name="Linear_reg")
 
     """
 
@@ -81,7 +79,7 @@ def predict(model_path, X_new):
         - returns predictions
 
     EXAMPLE OF CALL
-    y_pred = predict("/home/rdana/code/gabderivoire-ui/molecule_to_target/models/LinearRegression()_rdana_20261203_123940.joblib", X)
+    y_pred = predict("/home/rdana/code/gabderivoire-ui/molecule_to_target/models/Linear_reg_rdana_20261203_160207.joblib", X)
 
     """
 
@@ -99,7 +97,9 @@ def evaluate_model(model_path, model_type, X_test, y_test):
         - returns a metrics dictionnary according to model type ("C" or "R")
 
     EXAMPLE OF CALL
-    score = evaluate_model("/home/rdana/code/gabderivoire-ui/molecule_to_target/models/LinearRegression()_rdana_20261203_123940.joblib", MODEL_TYPE_REGRESSOR, X, y)
+    score = evaluate_model("/home/rdana/code/gabderivoire-ui/molecule_to_target/models/Linear_reg_rdana_20261203_160207.joblib", MODEL_TYPE_REGRESSION, X, y)
+    Important constant to import in code calling function:
+    from molecule_to_target.params import MODEL_TYPE_CLASSIFIER, MODEL_TYPE_REGRESSION
 
     """
 
@@ -123,6 +123,7 @@ def get_default_score_metric(model_path, X_test, y_test):
     """
     Load trained model
     return r2 for regression or accuracy for classifier
+    score = get_default_score_metric("/home/rdana/code/gabderivoire-ui/molecule_to_target/models/Linear_reg_rdana_20261203_160207.joblib", X, y)
     """
     model = load_trained_model(model_path)
     return model.score(X_test, y_test)
