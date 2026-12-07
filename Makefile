@@ -29,5 +29,6 @@ docker-run-cloud:
 		--image ${GAR_IMAGE}:prod \
 		--region ${GCP_REGION} \
 		--allow-unauthenticated \
-		--memory 2Gi
-		--port 8080
+		--memory 2Gi \
+		--port 8080 \
+		--set-env-vars="GCP_BUCKET=${GCP_BUCKET}"
