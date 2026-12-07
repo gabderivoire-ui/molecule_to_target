@@ -116,36 +116,23 @@ def encode(df, vectorizer, encoder_recepteur, encoder_type):
 
 
 
-def build_model_fp(n_recepteur, n_types):
-
-
-    """Régression de l'affinité à partir des empreintes et du récepteur."""
-
-
-    in_fp = layers.Input(shape=(2048,), name="fingerprint")
-    x = layers.Dense(256, activation="relu",
-                     kernel_regularizer=regularizers.l2(0.001))(in_fp)
-    x = layers.Dropout(0.5)(x)
-    x = layers.Dense(64, activation="relu")(x)
+def build_model_fp(n_recepteur, n_types, moyenne_cible=0.0, fp_size=2048):
+    in_fp = layers.Input(shape=(fp_size,), name="fingerprint")
+    x = layers.Dense(1024, activation="relu")(in_fp)
+    x = layers.Dropout(0.6)(x)
+    x = layers.Dense(128, activation="relu")(x)
 
     in_recepteur = layers.Input(shape=(1,), name="recepteur")
-    t = layers.Embedding(n_recepteur, 32)(in_recepteur)
-    t = layers.Flatten()(t)
+    t = layers.Flatten()(layers.Embedding(n_recepteur, 64)(in_recepteur))
 
     in_type = layers.Input(shape=(n_types,), name="std_type")
     s = layers.Dense(8, activation="relu")(in_type)
 
-
     z = layers.Concatenate()([x, t, s])
-
     z = layers.Dense(32, activation="relu")(z)
-    sortie = layers.Dense(1)(z)
-
+    sortie = layers.Dense(1, bias_initializer=tf.keras.initializers.Constant(
+        float(moyenne_cible)))(z)
 
     model = Model([in_fp, in_recepteur, in_type], sortie)
-
-    model.compile(loss="mse",
-                  optimizer="adam",
-                  metrics=["mae"])
-
+    model.compile(loss="mse", optimizer=tf.keras.optimizers.Adam(5e-4), metrics=["mae"])
     return model
