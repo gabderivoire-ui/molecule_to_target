@@ -9,11 +9,11 @@ docker-run:
 	docker run -p 8001:8000 ${DOCKER_IMAGE}:dev
 
 # DANS LE CLOUD
-docker-build-cloud:
-	docker build --platform linux/amd64 -t ${GAR_IMAGE}:prod .
-
 docker-auth-cloud:
 	gcloud auth configure-docker ${GCP_REGION}-docker.pkg.dev
+
+docker-build-cloud:
+	docker build --platform linux/amd64 -t ${GAR_IMAGE}:prod .
 
 docker-create-artifact-cloud:
 	gcloud artifacts repositories create ${DOCKER_REPO} \
@@ -25,4 +25,9 @@ docker-push-cloud:
 	docker push ${GAR_IMAGE}:prod
 
 docker-run-cloud:
-	gcloud run deploy --image ${GAR_IMAGE}:prod --region ${GCP_REGION}
+	gcloud run deploy molecule-to-target \
+		--image ${GAR_IMAGE}:prod \
+		--region ${GCP_REGION} \
+		--allow-unauthenticated \
+		--memory 2Gi
+		--port 8080

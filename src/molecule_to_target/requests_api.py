@@ -33,7 +33,7 @@ def index():              # The Python function with your code
 @app.get('/prediction')
 def prediction(smile : str, recepteur: str, std_type: str):
 
-    smiles = "cc1nc(CCCCCCCCCCCCN2CCCC2)c[nH]1"
+    smiles = "c1nc(C2CCCc3sccc32)c[nH]1"
     recepteur = "CHEMBL372"
     std_type = "Ki"
 
