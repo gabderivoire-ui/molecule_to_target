@@ -29,8 +29,8 @@ def charger_artefacts(dossier=DOSSIER_MODELES):
     return {
         "model_fp":          load_model(dossier / "model_fp.keras"),
         "gb_te":             joblib.load(dossier / "gb_te.joblib"),
-        "encoder_recepteur": joblib.load(dossier / "encoder_recepteur.joblib"),
-        "encoder_type":      joblib.load(dossier / "encoder_type.joblib"),
+        "encoder_recepteur_v2": joblib.load(dossier / "encoder_recepteur_v2.joblib"),
+        "encoder_type_v2":      joblib.load(dossier / "encoder_type_v2.joblib"),
         "moyennes":          joblib.load(dossier / "moyennes_par_recepteur.joblib"),
     }
 
@@ -44,7 +44,7 @@ def predire_affinite(smiles, recepteurs, types_mesure, artefacts):
         "standard_type":    types_mesure,
     })
 
-    recepteurs_connus = set(artefacts["encoder_recepteur"].categories_[0])
+    recepteurs_connus = set(artefacts["encoder_recepteur_v2"].categories_[0])
     inconnus = sorted(set(donnees["target_chembl_id"]) - recepteurs_connus)
     if inconnus:
         raise ValueError(f"récepteurs hors catalogue : {inconnus}")
@@ -55,9 +55,9 @@ def predire_affinite(smiles, recepteurs, types_mesure, artefacts):
         raise ValueError(f"SMILES invalides : {invalides}")
 
     X_fingerprint = np.stack(donnees["canonical_smiles"].map(to_fingerprint))
-    X_recepteur = (artefacts["encoder_recepteur"]
+    X_recepteur = (artefacts["encoder_recepteur_v2"]
                    .transform(donnees[["target_chembl_id"]]).ravel().astype(int))
-    X_type = artefacts["encoder_type"].transform(donnees[["standard_type"]])
+    X_type = artefacts["encoder_type_v2"].transform(donnees[["standard_type"]])
     moyenne_recepteur = (donnees["target_chembl_id"]
                          .map(artefacts["moyennes"]).values.reshape(-1, 1))
 
