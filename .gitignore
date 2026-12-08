@@ -120,3 +120,6 @@ models/*
 *.jpg
 *.jpeg
 *.parquet
+!models_eloi/.gitkeep
+models_eloi/*
+!models_eloi/.gitkeep
