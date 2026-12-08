@@ -62,12 +62,12 @@ def index():
 @app.get('/prediction')
 def prediction(smile : str, recepteur: str, std_type: str):
 
-    smiles = "c1nc(C2CCCc3sccc32)c[nH]1"
-    recepteur = "CHEMBL372"
-    std_type = "Ki"
+    # smiles = "c1nc(C2CCCc3sccc32)c[nH]1"
+    # recepteur = "CHEMBL372"
+    # std_type = "Ki"
 
     test = pd.DataFrame([{
-            'canonical_smiles': smiles,
+            'canonical_smiles': smile,
             'target_chembl_id' : recepteur,
             'standard_type' : std_type,
             'pchembl_value' : 0.0
@@ -84,7 +84,7 @@ def prediction(smile : str, recepteur: str, std_type: str):
     prediction = app.state.model.predict(X_pred)
 
     return {
-        "smiles" : smiles,
+        "smiles" : smile,
         "recepteur" : recepteur,
         "std_type" : std_type,
         "pchembl_predit" : float(prediction[0][0])
