@@ -17,6 +17,7 @@ dependencies = [
     "seaborn>=0.13.2",
     "tensorflow>=2.22.0",
     "uvicorn>=0.55.0",
+    "tensorflow-keras>=0.1",
 ]
 
 [project.scripts]
