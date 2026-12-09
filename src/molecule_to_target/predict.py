@@ -10,7 +10,7 @@ from rdkit.Chem import rdFingerprintGenerator
 from keras.models import load_model
 
 RACINE_PROJET = Path(__file__).resolve().parents[2]
-DOSSIER_MODELES = RACINE_PROJET / "models_eloi"
+DOSSIER_MODELES = RACINE_PROJET / "models"
 
 _generateur_morgan = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
 

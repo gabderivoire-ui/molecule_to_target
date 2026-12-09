@@ -3,10 +3,10 @@ run-api-local:
 	uvicorn requests_api:app --reload --app-dir src/molecule_to_target
 
 docker-build-local:
-	docker build -t ${DOCKER_IMAGE}:dev
+	docker build -t ${DOCKER_IMAGE}:dev .
 
 docker-run:
-	docker run -p 8001:8000 ${DOCKER_IMAGE}:dev
+	docker run -p 8001:8080 -v ./models:/app/models:ro ${DOCKER_IMAGE}:dev
 
 # DANS LE CLOUD
 docker-auth-cloud:
