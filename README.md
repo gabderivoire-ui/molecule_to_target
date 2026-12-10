@@ -163,6 +163,7 @@ La fonction lève une erreur explicite si le SMILES est invalide ou si le récep
 ## 9. Application
 
 Une application web Streamlit est disponible : on colle un SMILES, on choisit le récepteur et le type de mesure, et le score d'affinité prédit s'affiche en quelques secondes.
+**https://moleculetotarget-front-hiycsf8xqw75ngxewdgjhr.streamlit.app/**
 
 ## 10. Prochaines étapes
 
